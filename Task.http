@@ -1,0 +1,56 @@
+### Obtener todas las tareas
+GET http://localhost:8080/api/tasks
+Accept: application/json
+
+### Obtener una tarea por ID
+GET http://localhost:8080/api/tasks/1
+Accept: application/json
+
+### Crear una nueva tarea
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "taskTitle": "Nueva tarea",
+  "taskDescription": "Descripción de la tarea",
+  "idState": 6,
+  "userId": 123
+}
+
+### Actualizar una tarea existente
+PUT http://localhost:8080/api/tasks/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "taskTitle": "Tarea actualizada",
+  "taskDescription": "Descripción actualizada",
+  "idState": 2,
+  "userId": 123
+}
+
+### Eliminar una tarea
+DELETE http://localhost:8080/api/tasks/1
+Accept: application/json
+
+### obtener todas las tareas
+GET http://localhost:8080/api/tasks
+
+### obtener todas las tareas como DTO
+GET http://localhost:8080/api/tasks/dto
+
+### obtener todas las tareas como DTO usando EntityManager
+GET http://localhost:8080/api/tasks/dto-em
+
+### obtener todas las tareas como DTO usando EntityManager con query
+GET http://localhost:8080/api/tasks/dto-em-query
+
+### Obtener todas las tareas usando consulta nativa
+GET http://localhost:8080/api/tasks/native-query
+
+
+### Obtener todas las tareas como DTO usando consulta nativa tuple
+GET http://localhost:8080/api/tasks/native-query-tuple
+
+

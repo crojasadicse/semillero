@@ -1,0 +1,30 @@
+### Crear State
+POST http://localhost:8080/api/states
+Content-Type: application/json
+
+{
+    "stateDescription": "Task is currently being worked on",
+    "stateComment": "In Progress"
+}
+
+
+### Actualizar State
+PUT http://localhost:8080/api/states/2
+Content-Type: application/json
+
+{
+    "stateDescription": "Task is currently being worked on Update",
+    "stateComment": "In Progress Update"
+}
+
+
+### Obtener State
+GET http://localhost:8080/api/states/1
+
+
+### Eliminar State
+DELETE http://localhost:8080/api/states/1
+
+### Obtener todos los States
+GET http://localhost:8080/api/states
+
