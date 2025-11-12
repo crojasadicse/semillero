@@ -4,6 +4,12 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -170,6 +176,17 @@ public class TaskServiceImpl implements  ITaskService {
             }
 
          return taskResponseDtos;        
+
+    }
+
+    @Override
+    public Page<TaskResponseDto> findAllToDtoPageable( Integer page, Integer size) {
+ 
+        Sort sort = Sort.by(Sort.Direction.ASC, "idTask");
+        Pageable pageable = PageRequest.of(page, size,sort);
+        
+        List<TaskResponseDto> pageResult = iTaskRepository.findAllToDtoPageable(pageable);
+        return new PageImpl<>(pageResult, pageable, pageResult.size());
 
     }
 

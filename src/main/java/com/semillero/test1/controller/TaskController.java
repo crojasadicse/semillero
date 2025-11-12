@@ -78,4 +78,9 @@ public class TaskController {
     public ResponseEntity<Iterable<TaskResponseDto>> getAllToDtoWithNativeQueryTuple() {
         return ResponseEntity.status(HttpStatus.OK).body(taskService.findAllToDtoWithEntityManagerQueryNativeTuple());
     }
+
+    @GetMapping("/dto-pageable")
+    public ResponseEntity<Iterable<TaskResponseDto>> getAllToDtoPageable(Integer page, Integer size) {
+        return ResponseEntity.status(HttpStatus.OK).body(taskService.findAllToDtoPageable(page, size));
+    }
 }

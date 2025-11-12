@@ -53,4 +53,7 @@ GET http://localhost:8080/api/tasks/native-query
 ### Obtener todas las tareas como DTO usando consulta nativa tuple
 GET http://localhost:8080/api/tasks/native-query-tuple
 
+### Obtener las tareas paginadas como DTO
+GET http://localhost:8080/api/tasks/dto-pageable?page=1&size=3
+
 
