@@ -1,6 +1,7 @@
 ### Crear State
 POST http://localhost:8080/api/states
 Content-Type: application/json
+Authorization: Basic user:admin
 
 {
     "stateDescription": "Task is currently being worked on",
@@ -27,4 +28,5 @@ DELETE http://localhost:8080/api/states/1
 
 ### Obtener todos los States
 GET http://localhost:8080/api/states
+Authorization: Basic user:admin
 
