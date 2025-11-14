@@ -28,5 +28,10 @@ DELETE http://localhost:8080/api/states/1
 
 ### Obtener todos los States
 GET http://localhost:8080/api/states
-Authorization: Basic user:admin
+Authorization: Basic user:admin2
+
+
+### Obtener todos los States
+GET http://localhost:8080/api/states
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyIiwiaWF0IjoxNzYzMTMzNDg3LCJleHAiOjE3NjMxMzcwODd9.P4nk5ji_hUcgmFfjTfjtMYDj_Mb4uOdk0HD1oDVil4ox
 

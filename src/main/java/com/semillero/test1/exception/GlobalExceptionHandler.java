@@ -7,11 +7,16 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import com.auth0.jwt.exceptions.JWTVerificationException;
+import com.auth0.jwt.exceptions.SignatureVerificationException;
+
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -33,7 +38,9 @@ public class GlobalExceptionHandler {
       ResourceNotFoundException.class,
       ResourceUnAuthorizedException.class,
       ValidatedRequestException.class,
-      RuntimeCustomException.class
+      RuntimeCustomException.class,
+      JWTVerificationException.class,
+      SignatureVerificationException.class
   })
   public ResponseEntity<ExceptionDto> handleCustomExceptions(RuntimeException ex, HttpServletRequest request) {
     HttpStatus status = getStatus(ex);
@@ -76,4 +83,22 @@ public class GlobalExceptionHandler {
 
     return ResponseEntity.status(status).body(dto);
   }
+
+
+  // @ExceptionHandler(JWTVerificationException.class)
+  // public ResponseEntity<?> handleJwtException(JWTVerificationException ex
+    
+  // ) {
+
+  //     String mensaje = ex.getMessage();
+  //     HttpStatus status = HttpStatus.BAD_REQUEST;
+  //     ExceptionDto dto = ExceptionDto.builder()
+  //         .hora(LocalDateTime.now().format(FORMATTER))
+  //         .mensaje(mensaje)
+  //         //.url(request.getRequestURI())
+  //         .url("")
+  //         .codeStatus(status.value())
+  //         .build();;
+  //     return ResponseEntity.status(status).body(dto);
+  // }  
 }
