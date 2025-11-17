@@ -33,5 +33,5 @@ Authorization: Basic user:admin2
 
 ### Obtener todos los States
 GET http://localhost:8080/api/states
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyIiwiaWF0IjoxNzYzMTQyNDMyLCJleHAiOjE3NjMxNDYwMzJ9.ZQeH7M4Jt19x4goiRYKt36XTd5UfObaJTR_yORhs0b4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyIiwiaWF0IjoxNzYzMzg2MTQzLCJleHAiOjE3NjMzODk3NDN9.SQJ1Lh6Tnt1-tkmlFv9qM6ToPAPNXHrmJVAZKhCx6Ws
 
