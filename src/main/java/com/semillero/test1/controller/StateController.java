@@ -21,6 +21,7 @@ import com.semillero.test1.service.IStateService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/states")
