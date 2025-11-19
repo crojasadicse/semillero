@@ -12,6 +12,7 @@ import com.semillero.test1.repository.IUserRoleRepository;
 
 
 
+
 @Service
 public class UserServiceImpl implements  UserDetailsService {
 
@@ -22,6 +23,7 @@ public class UserServiceImpl implements  UserDetailsService {
     public UserServiceImpl(IUserRepository userRepository, IUserRoleRepository userRoleRepository) {
         this.userRepository = userRepository;
         this.userRoleRepository = userRoleRepository;
+
     }
 
 
@@ -34,9 +36,16 @@ public class UserServiceImpl implements  UserDetailsService {
 
         var userRols = userRoleRepository.getRolesByUser(user.getId());
 
-        return new UserDetailsImpl(user, userRols);
+        // Contruyo el UserDetails
+        var userDetails = new UserDetailsImpl(user, userRols);
+        //return new UserDetailsImpl(user, userRols);
+        return userDetails;
 
     }
+
+
+
+
 
 
 

@@ -2,6 +2,9 @@ package com.semillero.test1.controller;
 
 
 import org.springframework.security.core.Authentication;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -13,19 +16,24 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.semillero.test1.Jwt.JwtUtil;
 import com.semillero.test1.exception.ValidatedRequestException;
+import com.semillero.test1.models.User;
+import com.semillero.test1.service.IUserService;
 
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
 
  
-    @Autowired
+    
     private AuthenticationManager authenticationManager;
 
     private JwtUtil jwtUtil;
 
-    public AuthController(JwtUtil jwtUtil) {
+
+
+    public AuthController(JwtUtil jwtUtil, AuthenticationManager authenticationManager) {
         this.jwtUtil = jwtUtil;
+        this.authenticationManager = authenticationManager;
 
     }
 
@@ -40,7 +48,13 @@ public class AuthController {
             Authentication auth = this.authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(username, password)
             );
-            return jwtUtil.generateToken(username);
+
+            
+            List<String> roles = auth.getAuthorities().stream()
+                .map(r -> r.getAuthority())
+                .toList();
+            //return jwtUtil.generateToken(username);
+            return jwtUtil.generateToken(username,roles);
             
         } catch (Exception e) {
             System.err.println(e.getMessage());

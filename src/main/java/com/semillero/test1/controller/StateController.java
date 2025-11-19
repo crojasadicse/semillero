@@ -2,6 +2,7 @@ package com.semillero.test1.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,6 +31,7 @@ public class StateController {
     private final IStateService stateService;
     
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<StateResponseDto> create( @Valid @RequestBody StateRequestDto dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(stateService.save(dto));
@@ -52,6 +54,7 @@ public class StateController {
         return ResponseEntity.status(HttpStatus.OK).body(stateService.delete(id));
     }
 
+    @PreAuthorize("hasRole('ADMINAUX')")
     @GetMapping
     public ResponseEntity<Iterable<StateResponseDto>> getAll() {
         return ResponseEntity.status(HttpStatus.OK).body(stateService.findAll());
