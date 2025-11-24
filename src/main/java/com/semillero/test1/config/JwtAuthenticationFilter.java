@@ -5,8 +5,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
@@ -39,16 +42,29 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             String authHeader = request.getHeader("Authorization");
             String username = null;
             String jwt = null;
+            List<String> roles = new ArrayList<>();
 
             if(authHeader != null && authHeader.startsWith("Bearer ")) {
                 jwt = authHeader.substring(7);
                 username = jwtUtil.getUsername(jwt);
+                roles = jwtUtil.getRoles(jwt); 
             }
 
             if(username != null  && SecurityContextHolder.getContext().getAuthentication() == null) {
                 if(jwtUtil.validateToken(jwt, username)) {
+
+                    List<SimpleGrantedAuthority> authorities = roles.stream()
+                        .map(role -> {
+                            if(role.contains("ROLE_")){
+                                role = role.replace("ROLE_","");
+                            }
+                            return new SimpleGrantedAuthority("ROLE_" + role);
+
+                        })
+                        .toList();
+
                     UsernamePasswordAuthenticationToken authentication = 
-                        new UsernamePasswordAuthenticationToken(username, null, null);
+                        new UsernamePasswordAuthenticationToken(username, null, authorities);
 
                     WebAuthenticationDetails details = new WebAuthenticationDetailsSource().buildDetails(request);
                     authentication.setDetails(details);

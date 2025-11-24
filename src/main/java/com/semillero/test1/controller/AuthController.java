@@ -2,6 +2,9 @@ package com.semillero.test1.controller;
 
 
 import org.springframework.security.core.Authentication;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -40,7 +43,12 @@ public class AuthController {
             Authentication auth = this.authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(username, password)
             );
-            return jwtUtil.generateToken(username);
+
+            List<String> roles = auth.getAuthorities().stream()
+                .map(r -> r.getAuthority())
+                .toList();
+
+            return jwtUtil.generateToken(username, roles);
             
         } catch (Exception e) {
             System.err.println(e.getMessage());
