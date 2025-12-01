@@ -91,9 +91,13 @@ public class StateServiceImpl implements IStateService {
         
         String sql = "SELECT new com.semillero.test1.dto.StateResponseDto " 
         + "(s.idState, s.stateDescription, s.stateComment, s.createdAt, s.updatedAt) FROM StateEntity s";
+        
         String sqlCount = " SELECT COUNT(s.idState) FROM StateEntity s";
 
         TypedQuery<StateResponseDto> query = entityManager.createQuery(sql,StateResponseDto.class);
+        query.setFirstResult((int)pageable.getOffset());
+        query.setMaxResults(pageable.getPageSize());
+
         TypedQuery<Long> queryCount = entityManager.createQuery(sqlCount, Long.class);
 
         List<StateResponseDto> results = query.getResultList();
