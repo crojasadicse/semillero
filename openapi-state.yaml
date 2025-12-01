@@ -1,0 +1,113 @@
+openapi: 3.0.3
+info:
+  title: State API
+  version: 1.0.0
+  description: API CRUD para la entidad State
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/v1/states:
+    get:
+      summary: Obtener todos los estados
+      responses:
+        '200':
+          description: Lista de estados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/State'
+    post:
+      summary: Crear un nuevo estado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StateRequest'
+      responses:
+        '201':
+          description: Estado creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/State'
+  /api/v1/states/{id_state}:
+    get:
+      summary: Obtener un estado por ID
+      parameters:
+        - in: path
+          name: id_state
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Estado encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/State'
+        '404':
+          description: Estado no encontrado
+    put:
+      summary: Actualizar un estado por ID
+      parameters:
+        - in: path
+          name: id_state
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StateRequest'
+      responses:
+        '200':
+          description: Estado actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/State'
+        '404':
+          description: Estado no encontrado
+    delete:
+      summary: Eliminar un estado por ID
+      parameters:
+        - in: path
+          name: id_state
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Estado eliminado
+        '404':
+          description: Estado no encontrado
+components:
+  schemas:
+    State:
+      type: object
+      properties:
+        id_state:
+          type: string
+        state_description:
+          type: string
+        state_comment:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+    StateRequest:
+      type: object
+      properties:
+        state_description:
+          type: string
+        state_comment:
+          type: string

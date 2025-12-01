@@ -1,6 +1,9 @@
 package com.semillero.test1.models;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -23,6 +26,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "states")
 public class StateEntity {
+    
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -48,7 +52,9 @@ public class StateEntity {
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
-    }    
+    }   
+    
+  
 
 
 

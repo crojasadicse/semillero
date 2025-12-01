@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.semillero.test1.commons.PaginationModel;
 import com.semillero.test1.dto.StateRequestDto;
 import com.semillero.test1.dto.StateResponseDto;
 
@@ -59,4 +60,16 @@ public class StateController {
     public ResponseEntity<Iterable<StateResponseDto>> getAll() {
         return ResponseEntity.status(HttpStatus.OK).body(stateService.findAll());
     }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/pagination")
+    public ResponseEntity<Iterable<StateResponseDto>> pagination(@RequestBody PaginationModel paginationModel) {
+
+        var page = stateService.getPagination(paginationModel);
+
+        return ResponseEntity.status(HttpStatus.OK).body(page);
+    }
+
+    
+
 }

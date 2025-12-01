@@ -6,8 +6,15 @@ package com.semillero.test1.service.impl;
 import java.time.LocalDateTime;
 import java.util.List;
 
+
 import org.springframework.beans.BeanUtils;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import com.semillero.test1.commons.IPaginationCommons;
+import com.semillero.test1.commons.PaginationModel;
 import com.semillero.test1.dto.StateRequestDto;
 import com.semillero.test1.dto.StateResponseDto;
 import com.semillero.test1.exception.ResourceNotFoundException;
@@ -16,6 +23,8 @@ import com.semillero.test1.models.StateEntity;
 import com.semillero.test1.repository.IStateRepository;
 import com.semillero.test1.service.IStateService;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -24,6 +33,7 @@ public class StateServiceImpl implements IStateService {
 
     private final IStateRepository iStateRepository;
     private final StateMapper stateMapper;    
+    private final EntityManager entityManager;
 
     @Override
     public StateResponseDto save(StateRequestDto stateRequestDto) {
@@ -68,6 +78,31 @@ public class StateServiceImpl implements IStateService {
     public List<StateResponseDto> findAll() {
         List<StateEntity> entities = iStateRepository.findAll();
         return stateMapper.toDtoList(entities);
+    }
+
+    @Override
+    public PageImpl<StateResponseDto> getPagination(PaginationModel paginationModel) {
+        Integer page = paginationModel.getPageNumber();
+        Integer rowPage = paginationModel.getRowsPerPage();
+
+        Pageable pageable =  PageRequest.of(page, rowPage);
+
+        Long totalRegistros = 0L;
+        
+        String sql = "SELECT new com.semillero.test1.dto.StateResponseDto " 
+        + "(s.idState, s.stateDescription, s.stateComment, s.createdAt, s.updatedAt) FROM StateEntity s";
+        String sqlCount = " SELECT COUNT(s.idState) FROM StateEntity s";
+
+        TypedQuery<StateResponseDto> query = entityManager.createQuery(sql,StateResponseDto.class);
+        TypedQuery<Long> queryCount = entityManager.createQuery(sqlCount, Long.class);
+
+        List<StateResponseDto> results = query.getResultList();
+        totalRegistros = queryCount.getSingleResult();
+
+        return new PageImpl<>(results, pageable, totalRegistros);
+            
+
+        
     }
 
 
